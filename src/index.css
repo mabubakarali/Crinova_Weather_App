@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 228 30% 10%;
+    --foreground: 220 20% 95%;
+    
+    --card: 228 25% 14%;
+    --card-foreground: 220 20% 95%;
+    
+    --popover: 228 25% 14%;
+    --popover-foreground: 220 20% 95%;
+    
+    --primary: 245 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 228 20% 20%;
+    --secondary-foreground: 220 20% 85%;
+    
+    --muted: 228 20% 18%;
+    --muted-foreground: 220 15% 55%;
+    
+    --accent: 245 58% 58%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 228 20% 22%;
+    --input: 228 20% 22%;
+    --ring: 245 58% 58%;
+    
+    --radius: 0.75rem;
+    
+    --weather-gradient-start: 245 65% 50%;
+    --weather-gradient-end: 260 55% 40%;
+    --weather-card-glow: 245 58% 58%;
+    --search-button: 245 58% 58%;
+    --metric-bg: 228 22% 16%;
+    --hourly-bg: 228 22% 16%;
+    --daily-card-bg: 228 22% 16%;
+    --favorite-star: 45 100% 60%;
+    
+    --sidebar-background: 228 30% 10%;
+    --sidebar-foreground: 220 20% 95%;
+    --sidebar-primary: 245 58% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 20% 18%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 228 20% 22%;
+    --sidebar-ring: 245 58% 58%;
+  }
+
+  .light {
+    --background: 220 20% 96%;
+    --foreground: 228 30% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 228 30% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 30% 15%;
+    
+    --primary: 245 58% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 15% 90%;
+    --secondary-foreground: 228 30% 15%;
+    
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 15% 40%;
+    
+    --accent: 245 58% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 245 58% 55%;
+    
+    --weather-gradient-start: 245 65% 55%;
+    --weather-gradient-end: 260 55% 45%;
+    --weather-card-glow: 245 58% 55%;
+    --search-button: 245 58% 55%;
+    --metric-bg: 220 15% 94%;
+    --hourly-bg: 0 0% 100%;
+    --daily-card-bg: 0 0% 100%;
+    --favorite-star: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .weather-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--weather-gradient-start)),
+      hsl(var(--weather-gradient-end))
+    );
+  }
+  
+  .search-button {
+    background-color: hsl(var(--search-button));
+    color: white;
+    @apply px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200;
+  }
+  .search-button:hover {
+    background-color: hsl(245 58% 50%);
+    @apply shadow-lg;
+  }
+  
+  .metric-card {
+    background-color: hsl(var(--metric-bg));
+    @apply rounded-xl p-4 transition-all duration-200;
+  }
+  .metric-card:hover {
+    @apply shadow-md;
+    background-color: hsl(var(--metric-bg) / 0.8);
+  }
+  
+  .daily-card {
+    background-color: hsl(var(--daily-card-bg));
+    @apply rounded-xl p-3 text-center transition-all duration-200;
+  }
+  .daily-card:hover {
+    @apply shadow-md scale-105;
+  }
+  
+  .hourly-panel {
+    background-color: hsl(var(--hourly-bg));
+    @apply rounded-xl p-4;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-md;
+    background: hsl(var(--card) / 0.7);
+  }
+  
+  .animated-bg-clear {
+    background: linear-gradient(135deg, hsl(210 80% 60%), hsl(195 90% 70%));
+  }
+  .animated-bg-cloudy {
+    background: linear-gradient(135deg, hsl(220 20% 50%), hsl(215 25% 60%));
+  }
+  .animated-bg-rainy {
+    background: linear-gradient(135deg, hsl(220 30% 35%), hsl(225 35% 45%));
+  }
+  .animated-bg-snow {
+    background: linear-gradient(135deg, hsl(210 15% 75%), hsl(220 20% 85%));
+  }
+  .animated-bg-night {
+    background: linear-gradient(135deg, hsl(230 40% 12%), hsl(240 35% 18%));
+  }
+  
+  .star-favorite {
+    color: hsl(var(--favorite-star));
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Animated background particles */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-10px); }
+  75% { transform: translateY(-30px) translateX(5px); }
+}
+
+@keyframes rain-drop {
+  0% { transform: translateY(-100vh); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.3; }
+}
+
+@keyframes snow-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--weather-card-glow) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--weather-card-glow) / 0.5); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
